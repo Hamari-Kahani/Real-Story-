@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hamari Kahani — Prahlad & Natasha</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,500;1,400&family=Kalam:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #fdf6ee;
+    --warm-white: #fefaf4;
+    --ink: #2c1810;
+    --ink-light: #5a3e35;
+    --rose: #c4736a;
+    --rose-light: #e8a59e;
+    --rose-pale: #f5dbd8;
+    --gold: #c9973a;
+    --gold-light: #e8c97a;
+    --sage: #7a9e8a;
+    --paper: #f7edd9;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--cream);
+    color: var(--ink);
+    font-family: 'Lora', serif;
+    overflow-x: hidden;
+  }
+
+  /* Grain texture overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.6;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 4rem 2rem;
+    background: radial-gradient(ellipse at 60% 40%, #f5e0d8 0%, var(--cream) 60%);
+    overflow: hidden;
+  }
+
+  .hero-bg-circle {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.12;
+  }
+  .hero-bg-circle:nth-child(1) {
+    width: 600px; height: 600px;
+    background: var(--rose);
+    top: -200px; right: -150px;
+  }
+  .hero-bg-circle:nth-child(2) {
+    width: 300px; height: 300px;
+    background: var(--gold);
+    bottom: -100px; left: -80px;
+  }
+
+  .hero-illustration {
+    margin-bottom: 2.5rem;
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-12px); }
+  }
+
+  .hero-date {
+    font-family: 'Kalam', cursive;
+    color: var(--rose);
+    font-size: 1rem;
+    letter-spacing: 0.2em;
+    margin-bottom: 1rem;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.3s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 6rem);
+    color: var(--ink);
+    line-height: 1.1;
+    text-align: center;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.5s forwards;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--rose);
+  }
+
+  .hero-subtitle {
+    font-family: 'Kalam', cursive;
+    font-size: 1.2rem;
+    color: var(--ink-light);
+    margin-top: 1.2rem;
+    text-align: center;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.8s forwards;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    opacity: 0;
+    animation: fadeUp 1s ease 1.5s forwards;
+  }
+
+  .scroll-hint span {
+    font-family: 'Kalam', cursive;
+    font-size: 0.8rem;
+    color: var(--ink-light);
+    letter-spacing: 0.1em;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 50px;
+    background: linear-gradient(to bottom, var(--rose), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── TIMELINE ─── */
+  .timeline {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 5rem 2rem;
+    position: relative;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, var(--rose-light), var(--gold-light), var(--rose-light), transparent);
+    transform: translateX(-50%);
+  }
+
+  /* ─── CHAPTER ─── */
+  .chapter {
+    margin-bottom: 7rem;
+    position: relative;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .chapter.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .chapter-inner {
+    background: var(--warm-white);
+    border-radius: 2px;
+    padding: 3rem 3rem 2.5rem;
+    position: relative;
+    box-shadow: 0 4px 40px rgba(44, 24, 16, 0.06), 0 1px 4px rgba(44, 24, 16, 0.04);
+    border: 1px solid rgba(196, 115, 106, 0.1);
+  }
+
+  .chapter-inner::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    right: 0; height: 3px;
+    background: linear-gradient(to right, var(--rose-pale), var(--rose), var(--rose-pale));
+    border-radius: 2px 2px 0 0;
+  }
+
+  /* Torn paper edge */
+  .chapter-inner::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 5%;
+    right: 5%;
+    height: 8px;
+    background: var(--warm-white);
+    clip-path: polygon(0% 0%, 3% 100%, 6% 20%, 9% 100%, 12% 0%, 15% 80%, 18% 0%, 21% 100%, 24% 10%, 27% 100%, 30% 0%, 33% 90%, 36% 0%, 39% 100%, 42% 0%, 45% 80%, 48% 0%, 51% 100%, 54% 20%, 57% 100%, 60% 0%, 63% 90%, 66% 0%, 69% 100%, 72% 10%, 75% 100%, 78% 0%, 81% 80%, 84% 100%, 87% 0%, 90% 100%, 93% 0%, 96% 90%, 100% 0%);
+    filter: drop-shadow(0 2px 2px rgba(44,24,16,0.06));
+  }
+
+  .chapter-number {
+    font-family: 'Kalam', cursive;
+    font-size: 0.8rem;
+    color: var(--rose);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .chapter-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.4rem, 3vw, 1.9rem);
+    color: var(--ink);
+    line-height: 1.3;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px dashed rgba(196,115,106,0.25);
+  }
+
+  .chapter-illustration {
+    float: right;
+    margin: 0 0 1.5rem 2rem;
+    opacity: 0.85;
+  }
+
+  .chapter-illustration.left {
+    float: left;
+    margin: 0 2rem 1.5rem 0;
+  }
+
+  .chapter-illustration.center {
+    float: none;
+    display: block;
+    margin: 1.5rem auto;
+  }
+
+  .chapter-text {
+    font-size: 1.05rem;
+    line-height: 2;
+    color: var(--ink-light);
+    white-space: pre-line;
+  }
+
+  .chapter-text p {
+    margin-bottom: 1rem;
+  }
+
+  blockquote {
+    font-family: 'Kalam', cursive;
+    font-size: 1.1rem;
+    color: var(--rose);
+    padding: 0.8rem 1.5rem;
+    border-left: 3px solid var(--rose-light);
+    background: var(--rose-pale);
+    border-radius: 0 8px 8px 0;
+    margin: 1.2rem 0;
+    font-style: normal;
+    line-height: 1.6;
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: 50%;
+    top: 3.5rem;
+    transform: translateX(-50%);
+    width: 16px; height: 16px;
+    background: var(--rose);
+    border-radius: 50%;
+    border: 3px solid var(--cream);
+    box-shadow: 0 0 0 2px var(--rose-light);
+    z-index: 10;
+  }
+
+  /* Alternate left/right */
+  .chapter:nth-child(odd) .chapter-inner {
+    margin-right: calc(50% + 2rem);
+  }
+
+  .chapter:nth-child(even) .chapter-inner {
+    margin-left: calc(50% + 2rem);
+  }
+
+  /* ─── CLOSING ─── */
+  .closing {
+    background: linear-gradient(135deg, #2c1810 0%, #4a2a20 50%, #2c1810 100%);
+    padding: 6rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .closing::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 50%, rgba(196,115,106,0.15) 0%, transparent 70%);
+  }
+
+  .closing-illustration {
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    transition: opacity 1s ease, transform 1s ease;
+    transform: scale(0.9);
+  }
+
+  .closing-illustration.visible {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .closing h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    color: var(--cream);
+    margin-bottom: 2rem;
+    opacity: 0;
+    transition: opacity 0.8s ease 0.3s, transform 0.8s ease 0.3s;
+    transform: translateY(20px);
+  }
+
+  .closing h2.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .closing-text {
+    font-family: 'Kalam', cursive;
+    font-size: 1.15rem;
+    color: var(--rose-light);
+    line-height: 2.2;
+    max-width: 520px;
+    margin: 0 auto 2.5rem;
+    opacity: 0;
+    transition: opacity 0.8s ease 0.6s, transform 0.8s ease 0.6s;
+    transform: translateY(20px);
+  }
+
+  .closing-text.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .closing-final {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-style: italic;
+    color: var(--gold-light);
+    opacity: 0;
+    transition: opacity 0.8s ease 1s;
+  }
+
+  .closing-final.visible {
+    opacity: 1;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 650px) {
+    .timeline::before { left: 1.2rem; }
+
+    .chapter:nth-child(odd) .chapter-inner,
+    .chapter:nth-child(even) .chapter-inner {
+      margin: 0 0 0 3rem;
+    }
+
+    .timeline-dot {
+      left: 1.2rem;
+    }
+
+    .chapter-inner { padding: 2rem 1.5rem; }
+
+    .chapter-illustration,
+    .chapter-illustration.left {
+      float: none;
+      display: block;
+      margin: 0 auto 1.5rem;
+    }
+  }
+
+  /* Stars for closing */
+  .stars {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .star {
+    position: absolute;
+    width: 2px; height: 2px;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle var(--d) ease-in-out infinite;
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.1; }
+    50% { opacity: 0.8; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section class="hero">
+  <div class="hero-bg-circle"></div>
+  <div class="hero-bg-circle"></div>
+
+  <!-- Hero Illustration: Two figures under a tree -->
+  <div class="hero-illustration">
+    <svg width="320" height="220" viewBox="0 0 320 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Ground -->
+      <path d="M20 185 Q160 175 300 185" stroke="#c4736a" stroke-width="1.5" fill="none" stroke-dasharray="4 3" opacity="0.4"/>
+
+      <!-- Tree trunk -->
+      <path d="M180 185 Q178 150 175 120 Q173 100 172 85" stroke="#5a3e35" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <!-- Branches -->
+      <path d="M175 120 Q160 105 145 100 Q135 96 125 98" stroke="#5a3e35" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M173 100 Q185 88 195 82 Q202 78 210 80" stroke="#5a3e35" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M172 85 Q168 72 165 62 Q162 55 158 50" stroke="#5a3e35" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      <!-- Leaves cluster -->
+      <ellipse cx="150" cy="75" rx="32" ry="24" fill="#c8ddd0" opacity="0.35"/>
+      <ellipse cx="130" cy="88" rx="22" ry="16" fill="#a8c4b0" opacity="0.3"/>
+      <ellipse cx="195" cy="68" rx="26" ry="20" fill="#c8ddd0" opacity="0.3"/>
+      <ellipse cx="162" cy="52" rx="18" ry="14" fill="#b0ccba" opacity="0.35"/>
+      <!-- Small flowers on tree -->
+      <circle cx="148" cy="70" r="3" fill="#e8a59e" opacity="0.7"/>
+      <circle cx="165" cy="58" r="2.5" fill="#e8a59e" opacity="0.6"/>
+      <circle cx="192" cy="72" r="2.5" fill="#e8c97a" opacity="0.6"/>
+      <circle cx="135" cy="82" r="2" fill="#e8a59e" opacity="0.5"/>
+
+      <!-- Swing from branch -->
+      <line x1="148" y1="90" x2="140" y2="145" stroke="#5a3e35" stroke-width="1" stroke-dasharray="3 2" opacity="0.5"/>
+      <line x1="162" y1="88" x2="154" y2="145" stroke="#5a3e35" stroke-width="1" stroke-dasharray="3 2" opacity="0.5"/>
+      <path d="M138 145 Q147 140 156 145" stroke="#5a3e35" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+      <!-- Girl sitting on swing (Natasha) -->
+      <!-- Body -->
+      <ellipse cx="147" cy="152" rx="7" ry="9" fill="#f5dbd8" stroke="#c4736a" stroke-width="1.2"/>
+      <!-- Head -->
+      <circle cx="147" cy="140" r="8" fill="#f5dbd8" stroke="#5a3e35" stroke-width="1.2"/>
+      <!-- Hair -->
+      <path d="M140 136 Q143 128 147 130 Q151 128 154 136" fill="#5a3e35"/>
+      <path d="M139 138 Q137 145 138 150" stroke="#5a3e35" stroke-width="1.5" fill="none"/>
+      <path d="M155 138 Q157 143 156 148" stroke="#5a3e35" stroke-width="1.5" fill="none"/>
+      <!-- Dress -->
+      <path d="M140 158 Q147 165 154 158" stroke="#c4736a" stroke-width="1.2" fill="#f5dbd8"/>
+      <!-- Legs -->
+      <path d="M143 160 L140 172" stroke="#5a3e35" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M151 160 L154 172" stroke="#5a3e35" stroke-width="1.5" stroke-linecap="round"/>
+      <!-- Face: small smile -->
+      <path d="M144 142 Q147 145 150 142" stroke="#c4736a" stroke-width="1" fill="none" stroke-linecap="round"/>
+      <circle cx="144" cy="139" r="1" fill="#5a3e35"/>
+      <circle cx="150" cy="139" r="1" fill="#5a3e35"/>
+
+      <!-- Boy standing next to tree (Prahlad) -->
+      <!-- Body -->
+      <rect x="88" y="148" width="14" height="18" rx="3" fill="#d4e8d8" stroke="#5a3e35" stroke-width="1.2"/>
+      <!-- Head -->
+      <circle cx="95" cy="140" r="9" fill="#f5dbd8" stroke="#5a3e35" stroke-width="1.2"/>
+      <!-- Hair -->
+      <path d="M87 137 Q89 129 95 131 Q101 129 103 137" fill="#3a2820"/>
+      <!-- Legs -->
+      <path d="M91 166 L89 182" stroke="#5a3e35" stroke-width="2" stroke-linecap="round"/>
+      <path d="M99 166 L101 182" stroke="#5a3e35" stroke-width="2" stroke-linecap="round"/>
+      <!-- Arm reaching toward swing -->
+      <path d="M102 155 Q115 150 125 150" stroke="#5a3e35" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      <!-- Face: smile -->
+      <path d="M91 142 Q95 146 99 142" stroke="#c4736a" stroke-width="1" fill="none" stroke-linecap="round"/>
+      <circle cx="92" cy="139" r="1" fill="#5a3e35"/>
+      <circle cx="98" cy="139" r="1" fill="#5a3e35"/>
+
+      <!-- Falling petals -->
+      <ellipse cx="60" cy="80" rx="4" ry="2" fill="#e8a59e" opacity="0.5" transform="rotate(-20 60 80)"/>
+      <ellipse cx="230" cy="110" rx="3" ry="2" fill="#e8a59e" opacity="0.4" transform="rotate(15 230 110)"/>
+      <ellipse cx="80" cy="130" rx="3" ry="1.5" fill="#e8c97a" opacity="0.4" transform="rotate(-35 80 130)"/>
+      <ellipse cx="255" cy="90" rx="3.5" ry="2" fill="#e8a59e" opacity="0.45" transform="rotate(25 255 90)"/>
+      <ellipse cx="40" cy="160" rx="3" ry="1.5" fill="#e8a59e" opacity="0.3" transform="rotate(-10 40 160)"/>
+
+      <!-- Ground flowers -->
+      <circle cx="70" cy="188" r="3" fill="#e8a59e" opacity="0.6"/>
+      <circle cx="75" cy="186" r="2" fill="#e8c97a" opacity="0.5"/>
+      <path d="M70 188 L70 195" stroke="#7a9e8a" stroke-width="1" opacity="0.6"/>
+      <circle cx="250" cy="187" r="3" fill="#e8a59e" opacity="0.5"/>
+      <path d="M250 187 L250 194" stroke="#7a9e8a" stroke-width="1" opacity="0.5"/>
+
+      <!-- Small hearts floating -->
+      <path d="M220 60 Q222 56 226 56 Q230 56 232 60 Q234 64 226 70 Q218 64 220 60Z" fill="#e8a59e" opacity="0.35"/>
+      <path d="M55 110 Q56.5 107.5 59 107.5 Q61.5 107.5 63 110 Q64.5 113 59 117 Q53.5 113 55 110Z" fill="#e8a59e" opacity="0.3"/>
+    </svg>
+  </div>
+
+  <p class="hero-date">14 November 2022 — Ab Tak</p>
+  <h1 class="hero-title">Hamari<br><em>Kahani</em></h1>
+  <p class="hero-subtitle">Prahlad & Natasha ki kahani… unhi ke alfazon mein</p>
+
+  <div class="scroll-hint">
+    <span>Neeche parho</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ═══════════ CHAPTERS ═══════════ -->
+<div class="timeline">
+
+  <!-- Chapter 1 -->
+  <div class="chapter">
+    <div class="timeline-dot"></div>
+    <div class="chapter-inner">
+      <p class="chapter-number">Chapter 1</p>
+      <h2 class="chapter-title">Jab Sab Shuru Hua</h2>
+
+      <!-- Illustration: Bus / trip -->
+      <svg class="chapter-illustration" width="130" height="110" viewBox="0 0 130 110" fill="none">
+        <!-- Bus body -->
+        <rect x="10" y="30" width="110" height="55" rx="8" fill="#f5dbd8" stroke="#c4736a" stroke-width="1.5"/>
+        <rect x="10" y="30" width="110" height="18" rx="8" fill="#e8a59e" opacity="0.4"/>
+        <!-- Windows -->
+        <rect x="20" y="38" width="20" height="14" rx="3" fill="#d4eaf0" stroke="#5a3e35" stroke-width="1" opacity="0.8"/>
+        <rect x="48" y="38" width="20" height="14" rx="3" fill="#d4eaf0" stroke="#5a3e35" stroke-width="1" opacity="0.8"/>
+        <rect x="76" y="38" width="20" height="14" rx="3" fill="#d4eaf0" stroke="#5a3e35" stroke-width="1" opacity="0.8"/>
+        <rect x="100" y="38" width="14" height="14" rx="3" fill="#d4eaf0" stroke="#5a3e35" stroke-width="1" opacity="0.8"/>
+        <!-- Door -->
+        <rect x="22" y="58" width="18" height="22" rx="3" fill="#c4736a" opacity="0.3" stroke="#5a3e35" stroke-width="1"/>
+        <!-- Wheels -->
+        <circle cx="35" cy="88" r="11" fill="#5a3e35" opacity="0.8"/>
+        <circle cx="35" cy="88" r="6" fill="#c4736a" opacity="0.5"/>
+        <circle cx="95" cy="88" r="11" fill="#5a3e35" opacity="0.8"/>
+        <circle cx="95" cy="88" r="6" fill="#c4736a" opacity="0.5"/>
+        <!-- Destination sign -->
+        <rect x="40" y="20" width="50" height="12" rx="3" fill="#c9973a" opacity="0.7"/>
+        <text x="65" y="30" text-anchor="middle" font-family="Kalam,cursive" font-size="7" fill="white">Juice Adventure</text>
+        <!-- Small heart on bus -->
+        <path d="M58 46 Q59.5 43.5 62 43.5 Q64.5 43.5 66 46 Q67.5 49 62 53 Q56.5 49 58 46Z" fill="#e8a59e" opacity="0.7"/>
+      </svg>
+
+      <div class="chapter-text">
+Natasha,
+
+Kabhi kabhi mujhe lagta hai kuch log zindagi mein aise aate hain jaise hawa ka halka sa jhonka. Dheere se. Bina shor ke. Bina kisi warning ke.
+
+Aur phir ek din pata chalta hai…
+
+Wahi hawa saans ban chuki hoti hai.
+
+<strong>14 November 2022.</strong>
+Juice Adventure ka trip.
+
+Ek normal sa school trip tha. Bachchon ki awaazein, teachers ki tension, arrangements, responsibility… sab usual tha.
+
+Aur phir tum aayi.
+
+Ek shy si ladki. Zyada baat na karne wali. Thodi alag.
+
+Tumhare saath tumhari mummy Amina thi, sister Alvira thi aur friends Sakshi aur Namrata.
+
+Alvira bilkul tumhari opposite thi. Mischievous. Talkative. Aur tum? Bas quietly observe karne wali. Jaise duniya ko dekh rahi ho, par khud ko aasani se kisi ko samajhne nahi deti.
+
+Mujhe aaj bhi yaad hai tumhari aankhein.
+
+<em>Shiny. Deep. Jaise unmein kuch chhupa hua ho.</em>
+
+Ek chhoti si nose. Ek cute si smile. Aur ek innocence jo fake nahi thi.
+
+Sach bolun? Us waqt maine bilkul imagine nahi kiya tha ki yeh quiet si ladki ek din meri zindagi ka itna important hissa ban jayegi.
+
+Kabhi kabhi kahaniyaan wahi se shuru hoti hain jahan humein lagta hai kuch bhi shuru nahi hua.
+      </div>
+    </div>
+  </div>
+
+  <!-- Chapter 2 -->
+  <div class="chapter">
+    <div class="timeline-dot" style="background: var(--gold);"></div>
+    <div class="chapter-inner">
+      <p class="chapter-number">Chapter 2</p>
+      <h2 class="chapter-title">Imagica Aur Woh Pehli Lambi Baat</h2>
+
+      <!-- Illustration: Ferris wheel -->
+      <svg class="chapter-illustration left" width="110" height="120" viewBox="0 0 110 120" fill="none">
+        <!-- Ferris wheel -->
+        <circle cx="55" cy="55" r="38" stroke="#c4736a" stroke-width="1.5" fill="none" stroke-dasharray="3 2"/>
+        <circle cx="55" cy="55" r="5" fill="#c4736a"/>
+        <!-- Spokes -->
+        <line x1="55" y1="17" x2="55" y2="93" stroke="#5a3e35" stroke-width="1" opacity="0.5"/>
+        <line x1="17" y1="55" x2="93" y2="55" stroke="#5a3e35" stroke-width="1" opacity="0.5"/>
+        <line x1="28" y1="28" x2="82" y2="82" stroke="#5a3e35" stroke-width="1" opacity="0.5"/>
+        <line x1="82" y1="28" x2="28" y2="82" stroke="#5a3e35" stroke-width="1" opacity="0.5"/>
+        <!-- Gondolas -->
+        <rect x="48" y="12" width="14" height="10" rx="3" fill="#f5dbd8" stroke="#c4736a" stroke-width="1"/>
+        <rect x="85" y="48" width="14" height="10" rx="3" fill="#d4e8d8" stroke="#7a9e8a" stroke-width="1"/>
+        <rect x="48" y="85" width="14" height="10" rx="3" fill="#f5dbd8" stroke="#c4736a" stroke-width="1"/>
+        <rect x="11" y="48" width="14" height="10" rx="3" fill="#d4e8d8" stroke="#7a9e8a" stroke-width="1"/>
+        <!-- Support legs -->
+        <line x1="45" y1="93" x2="35" y2="115" stroke="#5a3e35" stroke-width="2"/>
+        <line x1="65" y1="93" x2="75" y2="115" stroke="#5a3e35" stroke-width="2"/>
+        <line x1="35" y1="115" x2="75" y2="115" stroke="#5a3e35" stroke-width="1.5"/>
+        <!-- Small heart floating -->
+        <path d="M73 20 Q74 18 76 18 Q78 18 79 20 Q80 22 76 25 Q72 22 73 20Z" fill="#e8a59e" opacity="0.6"/>
+      </svg>
+
+      <div class="chapter-text">
+Kuch rishton ki beginning officially nahi hoti.
+
+Na proposal hota hai. Na koi announcement.
+
+Bas dheere dheere ek comfort build hone lagta hai.
+
+Podar Ambegaon ka Imagica trip. Shayad wahi pehli baar tha jab tum sirf ek trip member nahi lagi. Tum important lagne lagi.
+
+Us trip mein kitna tease kiya tha humne tumhe.
+      </div>
+
+      <blockquote>"Prahlad, bas karo na!"</blockquote>
+
+      <div class="chapter-text">
+Tum muh bana leti. Aur phir sab tumhe manane lagte. Teachers bhi. Bachche bhi.
+
+Jaise sabko pata ho: <em>Natasha ko manana zaroori hai.</em>
+
+Sach bolun? Mujhe tumhara gussa cute lagta tha. Thoda bachpana tha usmein. Thoda innocence. Thoda woh feeling ki tum andar se bohot soft ho.
+
+Us trip mein humne pehli baar properly baat ki. Lambi baatein. Random baatein.
+
+Tum expressive nahi thi. Lekin mujhe lagne laga tha… tum feel bohot karti ho. Bas words kam hain tumhare paas.
+
+Aur shayad wahi mujhe tumhari taraf kheench raha tha.
+
+Lekin usi trip mein ek moment aisa bhi aaya jab kaam ka pressure mein maine tum par thodi tez awaaz mein baat kar di.
+
+Tum chup ho gayi. Aur phir… tumhari aankhon mein aansu aa gaye.
+
+Sirf ek thought baar baar aa raha tha:
+      </div>
+
+      <blockquote>"Ya Allah… kahin yeh trips par aana hi band na kar de…"</blockquote>
+
+      <div class="chapter-text">
+Pura din bas ek mission tha — tumhe phir se hasana.
+
+Aur jab tum finally hasi na… sukoon mila.
+
+Us din pehli baar realise hua: <strong>tumhari smile matter karti hai. Bohot zyada.</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chapter 3 -->
+  <div class="chapter">
+    <div class="timeline-dot"></div>
+    <div class="chapter-inner">
+      <p class="chapter-number">Chapter 3</p>
+      <h2 class="chapter-title">Marol… Aur Woh Din Jab Sab Badal Gaya</h2>
+
+      <!-- Illustration: Two people at a cafe -->
+      <svg class="chapter-illustration" width="120" height="115" viewBox="0 0 120 115" fill="none">
+        <!-- Table -->
+        <ellipse cx="60" cy="80" rx="40" ry="10" fill="#e8c97a" opacity="0.3" stroke="#c9973a" stroke-width="1.2"/>
+        <rect x="55" y="80" width="10" height="25" fill="#c9973a" opacity="0.4"/>
+        <!-- Coffee cups -->
+        <ellipse cx="42" cy="74" rx="9" ry="4" fill="#f5dbd8" stroke="#c4736a" stroke-width="1"/>
+        <rect x="33" y="70" width="18" height="8" rx="2" fill="#f5dbd8" stroke="#c4736a" stroke-width="1"/>
+        <path d="M51 73 Q55 71 51 69" stroke="#c4736a" stroke-width="1" fill="none"/>
+        <ellipse cx="78" cy="74" rx="9" ry="4" fill="#f5dbd8" stroke="#c4736a" stroke-width="1"/>
+        <rect x="69" y="70" width="18" height="8" rx="2" fill="#f5dbd8" stroke="#c4736a" stroke-width="1"/>
+        <!-- Steam -->
+        <path d="M40 68 Q41 62 40 57" stroke="#c4736a" stroke-width="1" fill="none" opacity="0.4" stroke-dasharray="2 2"/>
+        <path d="M76 68 Q77 62 76 57" stroke="#c4736a" stroke-width="1" fill="none" opacity="0.4" stroke-dasharray="2 2"/>
+        <!-- Girl figure (left) -->
+        <circle cx="22" cy="48" r="9" fill="#f5dbd8" stroke="#5a3e35" stroke-width="1.2"/>
+        <path d="M14 44 Q16 36 22 38 Q28 36 30 44" fill="#3a2820"/>
+        <rect x="15" y="57" width="14" height="15" rx="4" fill="#f5dbd8" stroke="#c4736a" stroke-width="1"/>
+        <!-- Leaning on table with elbow -->
+        <path d="M22 65 L22 72" stroke="#5a3e35" stroke-width="1.5"/>
+        <circle cx="22" cy="72" r="2" fill="#f5dbd8" stroke="#c4736a" stroke-width="1"/>
+        <!-- Boy figure (right) -->
+        <circle cx="98" cy="48" r="9" fill="#f5dbd8" stroke="#5a3e35" stroke-width="1.2"/>
+        <path d="M90 44 Q92 36 98 38 Q104 36 106 44" fill="#2c1810"/>
+        <rect x="91" y="57" width="14" height="15" rx="4" fill="#d4e8d8" stroke="#5a3e35" stroke-width="1"/>
+        <!-- Arm on table -->
+        <path d="M98 65 L98 72" stroke="#5a3e35" stroke-width="1.5"/>
+        <!-- Smiles -->
+        <path d="M18 50 Q22 54 26 50" stroke="#c4736a" stroke-width="1" fill="none"/>
+        <path d="M94 50 Q98 54 102 50" stroke="#c4736a" stroke-width="1" fill="none"/>
+        <!-- Small floating heart between them -->
+        <path d="M56 40 Q57.5 37 60 37 Q62.5 37 64 40 Q65.5 43 60 47 Q54.5 43 56 40Z" fill="#e8a59e" opacity="0.5"/>
+      </svg>
+
+      <div class="chapter-text">
+Pata hai Natasha…
+
+Kab tum mere liye sirf ek dost nahi rahi, yeh mujhe exact date ya moment mein yaad nahi.
+
+<strong>Lekin ek jagah yaad hai. Marol.</strong>
+
+Pehle tumse milna normal lagta tha.
+Phir achcha lagne laga.
+Phir aadat ban gaya.
+Aur phir…
+
+<em>Intezaar.</em>
+
+Yeh ajeeb hota hai na? Ek insaan pehle bas zindagi ka part hota hai. Aur phir dheere dheere woh din ka favourite part ban jaata hai.
+
+Kabhi kabhi main tumhari aankhon ko dekhta rehta tha. Aur genuinely lagta tha:
+      </div>
+
+      <blockquote>"Yeh ladki bohot kuch sochti hai…"</blockquote>
+
+      <div class="chapter-text">
+Jaise tumhare andar ek alag duniya chalti rehti thi.
+
+Ek din ghar jaate waqt achanak mere dimag mein ek thought aaya. Ek ajeeb sa darr.
+
+<em>"Agar yeh kal na mili toh?"</em>
+
+Aur ussi moment jawab bhi mil gaya. Dil ko ajeeb sa feel hua. Khali sa.
+
+Aur tab samajh aaya. Tum sirf dost nahi rahi thi. Tum important ho gayi thi. Bahut.
+
+Shayad pyaar wahi hota hai…
+Jab kisi ka naam phone pe aaye aur bina reason smile aa jaaye.
+Jab kisi ki smile responsibility lagne lage.
+
+Aur tumhari smile… pata nahi kyun… <strong>mujhe bachani hoti thi.</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chapter 4 -->
+  <div class="chapter">
+    <div class="timeline-dot" style="background: var(--sage);"></div>
+    <div class="chapter-inner">
+      <p class="chapter-number">Chapter 4</p>
+      <h2 class="chapter-title">Woh Choti Choti Baatein Jo Pyaar Ban Gayi</h2>
+
+      <!-- Illustration: Shoulder lean on bus -->
+      <svg class="chapter-illustration left" width="115" height="120" viewBox="0 0 115 120" fill="none">
+        <!-- Bus seats -->
+        <rect x="10" y="30" width="42" height="55" rx="8" fill="#f5dbd8" stroke="#c4736a" stroke-width="1.2"/>
+        <rect x="60" y="30" width="42" height="55" rx="8" fill="#d4e8d8" stroke="#7a9e8a" stroke-width="1.2"/>
+        <rect x="12" y="50" width="38" height="4" fill="#c4736a" opacity="0.2"/>
+        <rect x="62" y="50" width="38" height="4" fill="#7a9e8a" opacity="0.2"/>
+        <!-- Boy (Prahlad) sitting right seat -->
+        <circle cx="81" cy="45" r="9" fill="#f5dbd8" stroke="#5a3e35" stroke-width="1.2"/>
+        <path d="M73 41 Q75 33 81 35 Q87 33 89 41" fill="#2c1810"/>
+        <rect x="72" y="54" width="18" height="18" rx="4" fill="#d4e8d8" stroke="#5a3e35" stroke-width="1"/>
+        <!-- Girl (Natasha) leaning from left seat onto his shoulder -->
+        <circle cx="38" cy="45" r="9" fill="#f5dbd8" stroke="#5a3e35" stroke-width="1.2"/>
+        <path d="M30 41 Q32 33 38 35 Q44 33 46 41" fill="#3a2820"/>
+        <!-- Hair flowing to shoulder -->
+        <path d="M46 43 Q60 43 72 48" stroke="#3a2820" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <!-- Head resting on shoulder -->
+        <path d="M46 46 Q59 46 70 50" stroke="#f5dbd8" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <rect x="30" y="54" width="18" height="18" rx="4" fill="#f5dbd8" stroke="#c4736a" stroke-width="1"/>
+        <!-- Eyes closed (sleeping) -->
+        <path d="M35 46 Q38 47 41 46" stroke="#5a3e35" stroke-width="1.2" fill="none"/>
+        <!-- Boy smile -->
+        <path d="M77 47 Q81 51 85 47" stroke="#c4736a" stroke-width="1" fill="none"/>
+        <!-- Window -->
+        <rect x="8" y="5" width="45" height="22" rx="4" fill="#d4eaf0" stroke="#5a3e35" stroke-width="1" opacity="0.7"/>
+        <!-- Moon outside window -->
+        <path d="M28 16 Q35 10 40 16 Q35 14 28 16Z" fill="#e8c97a" opacity="0.6"/>
+        <!-- Stars outside -->
+        <circle cx="15" cy="12" r="1.5" fill="#e8c97a" opacity="0.5"/>
+        <circle cx="48" cy="10" r="1" fill="#e8c97a" opacity="0.4"/>
+        <!-- "Husband-wife?" speech bubble -->
+        <rect x="5" y="88" width="105" height="26" rx="8" fill="#fdf6ee" stroke="#c4736a" stroke-width="1"/>
+        <text x="57" y="98" text-anchor="middle" font-family="Kalam,cursive" font-size="7" fill="#c4736a">IB ke bachche:</text>
+        <text x="57" y="109" text-anchor="middle" font-family="Kalam,cursive" font-size="6.5" fill="#5a3e35">"Sir, aap dono husband-wife ho?"</text>
+      </svg>
+
+      <div class="chapter-text">
+Pyaar loud nahi hota Natasha.
+
+Kabhi kabhi woh bohot chhoti chhoti cheezon mein hota hai.
+
+Jaise… <strong>Shoulder.</strong>
+
+Pata nahi kab yeh habit bani. Lekin tumhara favourite place shayad mera shoulder hi tha.
+
+Bus mein. Trip mein. Safar mein.
+
+Thak jaati thi tum. Aur quietly aakar sir mere shoulder par rakh deti thi. Kabhi kuch bolti nahi thi. Bas reh jaati thi.
+
+Aur pata hai uss moment mein kya feel hota tha? Jaise duniya ne mujhe ek responsibility di ho ki: <em>"Is ladki ko safe feel karwana hai."</em>
+
+Kabhi tum soti thi. Kabhi aankhein bandh kar leti thi.
+
+Aur main bas quietly baitha rehta. Dil mein ek ajeeb si peace hoti thi. Jaise waqt thoda slow ho gaya ho.
+
+Ek baar IB Santacruz ke bachchon ne poocha tha:
+      </div>
+
+      <blockquote>"Sir, aap dono husband-wife ho kya?"</blockquote>
+
+      <div class="chapter-text">
+Hum dono hans diye. Tumne muh banaya: <em>"Pagal hai yeh bachche…"</em>
+
+Lekin sach bolun? Andar kahin na kahin mujhe woh baat achchi lagi thi. Bahut.
+
+Jaise ek second ke liye future ne halka sa knock kiya ho.
+
+Aur phir… Bollywood Park. Mujhe aaj bhi yaad hai woh moment. Maine tumhe apni baahon mein uthaya tha.
+
+<em>Thoda awkward. Thoda funny. Thoda shy.</em>
+
+Kisi aur ko shayad woh small moment lage. Lekin mujhe nahi. Kyuki usmein care bhi thi, masti bhi. Aur woh comfort bhi jo sirf special logon ke saath hota hai.
+      </div>
+    </div>
+  </div>
+
+  <!-- Chapter 5 -->
+  <div class="chapter">
+    <div class="timeline-dot"></div>
+    <div class="chapter-inner">
+      <p class="chapter-number">Chapter 5</p>
+      <h2 class="chapter-title">Ahmedabad Ki Chandni</h2>
+
+      <!-- Illustration: Night walk under moon -->
+      <svg class="chapter-illustration" width="130" height="120" viewBox="0 0 130 120" fill="none">
+        <!-- Night sky -->
+        <rect x="0" y="0" width="130" height="75" rx="6" fill="#2c1810" opacity="0.06"/>
+        <!-- Moon -->
+        <circle cx="100" cy="22" r="16" fill="#e8c97a" opacity="0.25"/>
+        <circle cx="106" cy="18" r="13" fill="#fdf6ee"/>
+        <!-- Stars -->
+        <circle cx="20" cy="15" r="1.5" fill="#e8c97a" opacity="0.6"/>
+        <circle cx="45" cy="8" r="1" fill="#e8c97a" opacity="0.5"/>
+        <circle cx="70" cy="18" r="1.5" fill="#e8c97a" opacity="0.4"/>
+        <circle cx="15" cy="35" r="1" fill="#e8c97a" opacity="0.5"/>
+        <circle cx="55" cy="30" r="1" fill="#e8c97a" opacity="0.3"/>
+        <!-- Road -->
+        <rect x="0" y="80" width="130" height="20" rx="2" fill="#e8c97a" opacity="0.12"/>
+        <line x1="65" y1="80" x2="65" y2="100" stroke="#e8c97a" stroke-width="1" stroke-dasharray="5 4" opacity="0.3"/>
+        <!-- Streetlight -->
+        <line x1="20" y1="45" x2="20" y2="80" stroke="#5a3e35" stroke-width="2"/>
+        <path d="M20 45 Q30 38 38 42" stroke="#5a3e35" stroke-width="2" fill="none"/>
+        <circle cx="38" cy="42" r="4" fill="#e8c97a" opacity="0.6"/>
+        <!-- Glow from light -->
+        <ellipse cx="38" cy="52" rx="20" ry="15" fill="#e8c97a" opacity="0.08"/>
+        <!-- Boy figure -->
+        <circle cx="72" cy="65" r="8" fill="#f5dbd8" stroke="#5a3e35" stroke-width="1.2"/>
+        <path d="M65 61 Q67 54 72 56 Q77 54 79 61" fill="#2c1810"/>
+        <rect x="65" y="73" width="14" height="14" rx="4" fill="#d4e8d8" stroke="#5a3e35" stroke-width="1"/>
+        <path d="M65 77 L58 82" stroke="#5a3e35" stroke-width="1.5" stroke-linecap="round"/>
+        <!-- Girl figure walking beside -->
+        <circle cx="52" cy="67" r="7" fill="#f5dbd8" stroke="#5a3e35" stroke-width="1.2"/>
+        <path d="M46 63 Q48 57 52 59 Q56 57 58 63" fill="#3a2820"/>
+        <path d="M46 74 Q52 84 58 74" fill="#f5dbd8" stroke="#c4736a" stroke-width="1"/>
+        <!-- Arms close together -->
+        <path d="M58 78 Q65 76 65 77" stroke="#5a3e35" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <!-- Moon reflection path on road -->
+        <ellipse cx="100" cy="90" rx="15" ry="5" fill="#e8c97a" opacity="0.12"/>
+        <!-- Floating petals -->
+        <ellipse cx="30" cy="60" rx="3" ry="1.5" fill="#e8a59e" opacity="0.4" transform="rotate(-20 30 60)"/>
+        <ellipse cx="110" cy="55" rx="3" ry="1.5" fill="#e8a59e" opacity="0.35" transform="rotate(15 110 55)"/>
+        <!-- "Theek hoon" text bubble -->
+        <rect x="5" y="100" width="55" height="16" rx="5" fill="#fdf6ee" stroke="#c4736a" stroke-width="1"/>
+        <text x="32" y="112" text-anchor="middle" font-family="Kalam,cursive" font-size="7" fill="#c4736a">"Nahi… theek hoon."</text>
+      </svg>
+
+      <div class="chapter-text">
+Ahmedabad trip.
+
+Students ke medicines lene nikle the. Normal kaam. Bas responsibility.
+
+Lekin shayad zindagi ko ek memory banani thi.
+
+Raat thi. Chaand tha. Road thodi quiet thi. Aur tum mere saath chal rahi thi.
+
+Kabhi kabhi romantic moments intentionally nahi bante. Bas ho jaate hain. Woh walk waise hi thi. Simple. Lekin beautiful.
+
+Ek point par maine poocha:
+      </div>
+
+      <blockquote>"Pagli, thak gayi?"</blockquote>
+
+      <div class="chapter-text">
+Tumne wahi classic Natasha wala answer diya:
+      </div>
+
+      <blockquote>"Nahi… theek hoon."</blockquote>
+
+      <div class="chapter-text">
+Aur mujhe hasi bhi aayi. Concern bhi hua.
+
+Kyuki tum waise hi ho. Andar kitna bhi chal raha ho… bolti: <em>"Theek hoon."</em> Jabki kabhi kabhi clearly theek nahi hoti thi.
+
+Us raat mujhe laga… <strong>tum bohot strong ho. Lekin bohot soft bhi.</strong>
+
+Usi Ahmedabad trip mein bus ka woh moment. Tumhare baalon mein tel lagana. Slowly head massage karna.
+
+Bus chal rahi thi. Log aas paas the. Life normal chal rahi thi.
+
+Lekin mere liye woh moment alag tha. Kyuki usmein kuch show off nahi tha. Bas care thi. Real wali.
+
+Jaise silently keh raha hoon:
+      </div>
+
+      <blockquote>"Pagli, thoda rest kar lo… main hoon na."</blockquote>
+
+      <div class="chapter-text">
+Aur tumhara woh quietly comfortable rehna… pata nahi kyun… dil ko sukoon deta tha.
+      </div>
+    </div>
+  </div>
+
+  <!-- Chapter 6 -->
+  <div class="chapter">
+    <div class="timeline-dot" style="background: var(--sage);"></div>
+    <div class="chapter-inner">
+      <p class="chapter-number">Chapter 6</p>
+      <h2 class="chapter-title">Hyderabad, Goa Aur Woh Sukoon</h2>
+
+      <!-- Illustration: Beach/Goa -->
+      <svg class="chapter-illustration left" width="125" height="115" viewBox="0 0 125 115" fill="none">
+        <!-- Sky -->
+        <rect x="0" y="0" width="125" height="65" rx="5" fill="#d4eaf0" opacity="0.3"/>
+        <!-- Sun -->
+        <circle cx="100" cy="20" r="14" fill="#e8c97a" opacity="0.35"/>
+        <circle cx="100" cy="20" r="10" fill="#e8c97a" opacity="0.5"/>
+        <!-- Sun rays -->
+        <line x1="100" y1="4" x2="100" y2="0" stroke="#e8c97a" stroke-width="1.5" opacity="0.4"/>
+        <line x1="112" y1="8" x2="116" y2="4" stroke="#e8c97a" stroke-width="1.5" opacity="0.4"/>
+        <line x1="116" y1="20" x2="121" y2="20" stroke="#e8c97a" stroke-width="1.5" opacity="0.4"/>
+        <!-- Ocean waves -->
+        <path d="M0 70 Q20 62 40 70 Q60 78 80 70 Q100 62 125 70" fill="#a8d4e0" opacity="0.3"/>
+        <path d="M0 78 Q25 68 50 78 Q75 88 100 78 Q110 74 125 78" fill="#a8d4e0" opacity="0.25"/>
+        <!-- Beach sand -->
+        <ellipse cx="62" cy="100" rx="62" ry="20" fill="#e8c97a" opacity="0.25"/>
+        <!-- Palm tree -->
+        <path d="M22 90 Q20 70 18 55" stroke="#5a3e35" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        <path d="M18 55 Q5 45 0 48" stroke="#5a3e35" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M18 55 Q28 42 35 46" stroke="#5a3e35" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M18 55 Q18 40 22 36" stroke="#5a3e35" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <!-- Palm leaves -->
+        <ellipse cx="8" cy="48" rx="12" ry="5" fill="#7a9e8a" opacity="0.5" transform="rotate(-15 8 48)"/>
+        <ellipse cx="33" cy="44" rx="12" ry="5" fill="#7a9e8a" opacity="0.5" transform="rotate(20 33 44)"/>
+        <ellipse cx="21" cy="36" rx="10" ry="4" fill="#7a9e8a" opacity="0.45" transform="rotate(-5 21 36)"/>
+        <!-- Two figures on beach -->
+        <circle cx="75" cy="80" r="8" fill="#f5dbd8" stroke="#5a3e35" stroke-width="1.2"/>
+        <path d="M68 76 Q70 69 75 71 Q80 69 82 76" fill="#2c1810"/>
+        <circle cx="92" cy="82" r="7" fill="#f5dbd8" stroke="#5a3e35" stroke-width="1.2"/>
+        <path d="M86 78 Q88 72 92 74 Q96 72 98 78" fill="#3a2820"/>
+        <!-- Girl head on shoulder again -->
+        <path d="M86 80 Q84 79 82 80" stroke="#f5dbd8" stroke-width="2.5" fill="none"/>
+        <!-- Waves at feet -->
+        <path d="M65 95 Q80 92 100 95" stroke="#a8d4e0" stroke-width="1.5" fill="none" opacity="0.5"/>
+        <!-- Small heart in sky -->
+        <path d="M55 25 Q56.5 22 59 22 Q61.5 22 63 25 Q64.5 28 59 32 Q53.5 28 55 25Z" fill="#e8a59e" opacity="0.4"/>
+        <!-- Sunset reflection -->
+        <path d="M85 65 L100 70 L115 65" stroke="#e8c97a" stroke-width="1" fill="none" opacity="0.3"/>
+      </svg>
+
+      <div class="chapter-text">
+Har rishta kuch jagahon mein reh jaata hai.
+
+Hamare liye shayad… <strong>Hyderabad aur Goa.</strong>
+
+Wahan kuch alag tha. Hum sirf kaam wale log nahi the. Sirf responsibility nahi thi. Bas… hum the.
+
+Tumhara sir mere shoulder par. Mera tumhari taraf baar baar dekhna. Tumhara quietly paas rehna. Random hasi. Choti fights. Teasing.
+
+Aur woh comfort jo explain nahi kiya ja sakta.
+
+Ek baar tum bas mere shoulder par sir rakh kar chup thi. Maine poocha:
+      </div>
+
+      <blockquote>"Kya hua?"</blockquote>
+
+      <div class="chapter-text">
+Tumne bola: <em>"Kuch nahi…"</em>
+
+Lekin mujhe pata tha.
+
+Tum words mein kam thi. Presence mein zyada. Tum loudly pyaar karne wali ladki nahi thi.
+
+<em>Lekin tumhara pyaar loud tha… apne tareeke se.</em>
+
+Tumhara paas rehna. Trust karna. Shoulder par sir rakhna. Yeh sab mere liye words se bada tha.
+
+Aur pata nahi kyun… Goa aur Hyderabad mein mujhe baar baar feel hua:
+
+<strong>"Yeh ladki meri life ka bohot important hissa ban chuki hai…"</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chapter 7 -->
+  <div class="chapter">
+    <div class="timeline-dot" style="background: var(--rose);"></div>
+    <div class="chapter-inner">
+      <p class="chapter-number">Chapter 7</p>
+      <h2 class="chapter-title">"Idiot"</h2>
+
+      <!-- Illustration: Phone with message -->
+      <svg class="chapter-illustration" width="110" height="125" viewBox="0 0 110 125" fill="none">
+        <!-- Phone body -->
+        <rect x="22" y="8" width="66" height="110" rx="12" fill="#f5dbd8" stroke="#c4736a" stroke-width="1.5"/>
+        <rect x="26" y="16" width="58" height="80" rx="6" fill="white" opacity="0.8"/>
+        <!-- Top notch -->
+        <rect x="38" y="11" width="34" height="6" rx="3" fill="#c4736a" opacity="0.3"/>
+        <!-- Home button -->
+        <circle cx="55" cy="107" r="6" fill="white" stroke="#c4736a" stroke-width="1.2"/>
+        <!-- Chat bubbles on screen -->
+        <!-- Sent message (right) -->
+        <rect x="42" y="22" width="38" height="18" rx="8" fill="#c4736a" opacity="0.8"/>
+        <text x="55" y="34" text-anchor="middle" font-family="Kalam,cursive" font-size="8" fill="white">Pagli kuch toh</text>
+        <rect x="42" y="22" width="38" height="18" rx="8" fill="none"/>
+        <!-- Received message (left) -->
+        <rect x="28" y="46" width="36" height="18" rx="8" fill="#f5dbd8" stroke="#c4736a" stroke-width="1"/>
+        <!-- Big "Idiot" text in bubble -->
+        <text x="46" y="59" text-anchor="middle" font-family="Kalam,cursive" font-size="10" fill="#c4736a">Idiot. 😤</text>
+        <!-- Notification dot -->
+        <circle cx="77" cy="47" r="5" fill="#e8a59e"/>
+        <text x="77" y="51" text-anchor="middle" font-family="Kalam,cursive" font-size="7" fill="white">1</text>
+        <!-- Smile emoji reaction -->
+        <rect x="30" y="70" width="50" height="20" rx="6" fill="#fdf6ee" stroke="#c9973a" stroke-width="1"/>
+        <text x="55" y="84" text-anchor="middle" font-family="Kalam,cursive" font-size="9" fill="#c9973a">😊 "Meri Pagli!"</text>
+        <!-- Small hearts around phone -->
+        <path d="M12 35 Q13.5 32 16 32 Q18.5 32 20 35 Q21.5 38 16 42 Q10.5 38 12 35Z" fill="#e8a59e" opacity="0.4"/>
+        <path d="M90 60 Q91 58 93 58 Q95 58 96 60 Q97 62 93 65 Q89 62 90 60Z" fill="#e8a59e" opacity="0.35"/>
+        <path d="M8 75 Q9 73.5 11 73.5 Q13 73.5 14 75 Q15 77 11 79.5 Q7 77 8 75Z" fill="#e8a59e" opacity="0.3"/>
+      </svg>
+
+      <div class="chapter-text">
+Shayad duniya ke liye yeh ek normal word ho. Thoda funny bhi.
+
+Lekin mere liye?
+
+<strong>Yeh duniya ka sabse emotional word ban gaya.</strong>
+
+<em>"Idiot."</em>
+
+Kyuki iska matlab tha: Tum ho. Tum hi reply kar rahi ho. Tumhari mummy nahi.
+
+Kabhi kabhi chat mein confusion hota. Dil bechain ho jaata.
+
+Aur phir ek word.
+      </div>
+
+      <blockquote>"Idiot."</blockquote>
+
+      <div class="chapter-text">
+Bas. Smile aa jaati.
+
+Jaise dil bolta: <em>"Haan… meri Pagli hi hai."</em>
+
+Pyaar ajeeb hota hai na? Ek simple sa stupid word bhi ghar jaisa lagne lagta hai.
+
+Aur pata nahi kyun… aaj bhi mujhe lagta hai agar ek din sirf tumhara message aaye:
+      </div>
+
+      <blockquote>"Idiot."</blockquote>
+
+      <div class="chapter-text">
+Toh shayad dil phir se wahi stupid si smile kar de.
+      </div>
+    </div>
+  </div>
+
+  <!-- Chapter 8 -->
+  <div class="chapter">
+    <div class="timeline-dot" style="background: var(--gold);"></div>
+    <div class="chapter-inner">
+      <p class="chapter-number">Chapter 8</p>
+      <h2 class="chapter-title">Jab Duniya Beech Mein Aayi</h2>
+
+      <!-- Illustration: Storm clouds but still holding on -->
+      <svg class="chapter-illustration left" width="120" height="115" viewBox="0 0 120 115" fill="none">
+        <!-- Storm cloud -->
+        <ellipse cx="60" cy="28" rx="45" ry="22" fill="#c4736a" opacity="0.12"/>
+        <ellipse cx="45" cy="32" rx="30" ry="18" fill="#5a3e35" opacity="0.1"/>
+        <ellipse cx="75" cy="30" rx="28" ry="16" fill="#5a3e35" opacity="0.08"/>
+        <!-- Rain lines -->
+        <line x1="35" y1="48" x2="28" y2="62" stroke="#a8d4e0" stroke-width="1" opacity="0.4"/>
+        <line x1="55" y1="50" x2="48" y2="65" stroke="#a8d4e0" stroke-width="1" opacity="0.35"/>
+        <line x1="75" y1="48" x2="68" y2="62" stroke="#a8d4e0" stroke-width="1" opacity="0.4"/>
+        <line x1="90" y1="50" x2="83" y2="64" stroke="#a8d4e0" stroke-width="1" opacity="0.3"/>
+        <!-- Rainbow hint -->
+        <path d="M5 80 Q60 45 115 80" stroke="none" fill="none"/>
+        <path d="M10 82 Q60 50 110 82" stroke="#e8a59e" stroke-width="3" fill="none" opacity="0.2"/>
+        <path d="M14 84 Q60 55 106 84" stroke="#e8c97a" stroke-width="2" fill="none" opacity="0.2"/>
+        <!-- Two figures in rain, close together under umbrella -->
+        <circle cx="60" cy="80" r="25" fill="none" stroke="#c4736a" stroke-width="1" stroke-dasharray="3 2" opacity="0.2"/>
+        <!-- Umbrella -->
+        <path d="M40 72 Q60 55 80 72" fill="#f5dbd8" stroke="#c4736a" stroke-width="1.5"/>
+        <line x1="60" y1="72" x2="60" y2="95" stroke="#5a3e35" stroke-width="2"/>
+        <path d="M60 95 Q63 99 62 103" stroke="#5a3e35" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <!-- Two figures under umbrella -->
+        <circle cx="52" cy="82" r="7" fill="#f5dbd8" stroke="#5a3e35" stroke-width="1"/>
+        <circle cx="68" cy="80" r="7.5" fill="#f5dbd8" stroke="#5a3e35" stroke-width="1"/>
+        <path d="M45 78 Q47 72 52 74 Q57 72 59 78" fill="#3a2820"/>
+        <path d="M62 76 Q64 70 68 72 Q72 70 74 76" fill="#2c1810"/>
+        <!-- Hands together -->
+        <path d="M58 89 Q63 90 68 87" stroke="#c4736a" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <!-- Small heart above umbrella -->
+        <path d="M56 58 Q57.5 55 60 55 Q62.5 55 64 58 Q65.5 61 60 65 Q54.5 61 56 58Z" fill="#e8a59e" opacity="0.5"/>
+      </svg>
+
+      <div class="chapter-text">
+Natasha,
+
+Mujhe lagta hai hamari kahani ka sabse mushkil part pyaar nahi tha.
+
+<em>Pyaar toh tha. Real tha. Saccha tha.</em>
+
+Mushkil thi… Zindagi. Pressure. Situation. Fear. Aur woh confusion jo kabhi kabhi do logon ke beech aa jaati hai.
+
+Ek waqt aisa bhi aaya tha… Jab kuch complications hui. Misunderstandings hui. Aur tumhari mummy ko hamare baare mein pata chala.
+
+Woh phase aasaan nahi tha. Tension thi. Questions the. Thoda darr bhi tha.
+
+<strong>Lekin ek baat thi — humne sambhala. Dono ne. Dheere dheere.</strong>
+
+Patience se. Understanding se.
+
+Aur phir… life phir se normal hone lagi. Roz ki baatein. Calls. Hasna. Ladna. Manao-na. Trips.
+
+Woh stupid si normal life… <em>jo actually bohot special hoti hai.</em>
+
+Mujhe lagne laga tha — "Theek hai… ab sab sambhal gaya."
+
+Lekin phir dheere dheere life badalne lagi. Tumhari job. Naye log. Nayi duniya. Nayi responsibilities.
+
+Aur pata nahi kyun… kabhi kabhi mujhe andar se ajeeb sa feel hone lagta. Jaise kuch distance aa raha ho.
+
+Sach bolun? Mujhe darr lagne laga tha. Tumhe khone ka.
+      </div>
+
+      <blockquote>"Pagli… jo bhi ho, mujhe bata diya karo. Milkar sambhal lenge."</blockquote>
+
+      <div class="chapter-text">
+Judge karne ke liye nahi. Control ke liye nahi. Bas… tum takleef mein na aa jao.
+
+Phir woh recent phase aaya. Aur iss baar… cheezein zyada deeply saamne aa gayi.
+
+Tumhari mummy tumhe lekar mere paas aayi.
+
+Tum hurt thi. Thaki hui thi. Emotional thi. Shayad gussa bhi.
+
+Shayad andar se bas ek cheez chahti thi — <em>koi tumhe choose kare. Koi tumhare side khada ho.</em>
+
+Sach bolun? Main darr gaya tha. Galat decision lene se. Tumhari life kharab ho jaaye uss darr se.
+
+Isliye maine tumhe impulsively le jaana choose nahi kiya.
+
+Lekin shayad uss moment tumhe laga hoga:
+      </div>
+
+      <blockquote>"Prahlad ne mujhe choose nahi kiya…"</blockquote>
+
+      <div class="chapter-text">
+Aur agar tumne aisa feel kiya tha… toh shayad woh meri life ke painful moments mein se ek hai.
+
+Kyuki sach toh yeh tha — <strong>main tumhe lose bhi nahi karna chahta tha. Aur tumhari life bhi kharab nahi karna chahta tha.</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chapter 9 -->
+  <div class="chapter">
+    <div class="timeline-dot"></div>
+    <div class="chapter-inner">
+      <p class="chapter-number">Chapter 9</p>
+      <h2 class="chapter-title">Woh Soft Hug… Aur Woh "Nahi"</h2>
+
+      <!-- Illustration: Hug -->
+      <svg class="chapter-illustration" width="115" height="120" viewBox="0 0 115 120" fill="none">
+        <!-- Background glow -->
+        <ellipse cx="57" cy="65" rx="45" ry="40" fill="#f5dbd8" opacity="0.25"/>
+        <!-- Two figures hugging -->
+        <!-- Left figure (Natasha) -->
+        <circle cx="42" cy="42" r="11" fill="#f5dbd8" stroke="#5a3e35" stroke-width="1.5"/>
+        <!-- Hair -->
+        <path d="M32 37 Q35 26 42 29 Q49 26 52 37" fill="#3a2820"/>
+        <path d="M31 40 Q28 50 30 58" stroke="#3a2820" stroke-width="2" fill="none"/>
+        <path d="M53 40 Q56 48 54 55" stroke="#3a2820" stroke-width="2" fill="none"/>
+        <!-- Body -->
+        <ellipse cx="42" cy="65" rx="14" ry="18" fill="#f5dbd8" stroke="#c4736a" stroke-width="1.2"/>
+        <!-- Dress -->
+        <path d="M30 75 Q42 85 54 75" fill="#f5dbd8" stroke="#c4736a" stroke-width="1" opacity="0.6"/>
+        <!-- Right figure (Prahlad) -->
+        <circle cx="73" cy="40" r="12" fill="#f5dbd8" stroke="#5a3e35" stroke-width="1.5"/>
+        <path d="M62 35 Q65 24 73 27 Q81 24 84 35" fill="#2c1810"/>
+        <ellipse cx="73" cy="63" rx="14" ry="18" fill="#d4e8d8" stroke="#5a3e35" stroke-width="1.2"/>
+        <!-- Arms of left figure around right -->
+        <path d="M54 58 Q65 52 72 55" stroke="#f5dbd8" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M54 65 Q65 60 72 65" stroke="#f5dbd8" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <!-- Arms of right figure around left -->
+        <path d="M62 58 Q50 52 43 57" stroke="#d4e8d8" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M62 68 Q50 63 43 68" stroke="#d4e8d8" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <!-- Faces: eyes closed, emotional -->
+        <path d="M38 43 Q42 47 46 43" stroke="#c4736a" stroke-width="1.2" fill="none"/>
+        <path d="M39 40 Q42 41 45 40" stroke="#5a3e35" stroke-width="1.2" fill="none"/>
+        <path d="M69 42 Q73 46 77 42" stroke="#c4736a" stroke-width="1.2" fill="none"/>
+        <path d="M70 39 Q73 40 76 39" stroke="#5a3e35" stroke-width="1.2" fill="none"/>
+        <!-- Tear drop from Natasha -->
+        <ellipse cx="36" cy="47" rx="1.5" ry="2" fill="#a8d4e0" opacity="0.6"/>
+        <!-- Hearts floating up -->
+        <path d="M50 20 Q51.5 17 54 17 Q56.5 17 58 20 Q59.5 23 54 27 Q48.5 23 50 20Z" fill="#e8a59e" opacity="0.5"/>
+        <path d="M60 10 Q61 8.5 63 8.5 Q65 8.5 66 10 Q67 12 63 14.5 Q59 12 60 10Z" fill="#e8a59e" opacity="0.35"/>
+        <path d="M42 12 Q43 10.5 45 10.5 Q47 10.5 48 12 Q49 13.5 45 16 Q41 13.5 42 12Z" fill="#e8c97a" opacity="0.35"/>
+        <!-- Ground/feet -->
+        <ellipse cx="57" cy="100" rx="30" ry="8" fill="#e8c97a" opacity="0.15"/>
+        <!-- Small note text -->
+        <text x="57" y="113" text-anchor="middle" font-family="Kalam,cursive" font-size="8" fill="#c4736a" opacity="0.7">feeling abhi bhi hai…</text>
+      </svg>
+
+      <div class="chapter-text">
+Ek din tumne poocha:
+      </div>
+
+      <blockquote>"Relationship continue kare ya friendship?"</blockquote>
+
+      <div class="chapter-text">
+Mujhe aaj bhi yaad hai woh moment. Pata nahi kyun… dil halka sa sunk ho gaya tha. Jaise koi quietly darr raha ho.
+
+Phir tumne poocha:
+      </div>
+
+      <blockquote>"Tum mere bina khush reh sakte ho?"</blockquote>
+
+      <div class="chapter-text">
+Aur pata hai? Us moment maine bilkul socha bhi nahi. Bas jawab aa gaya. Seedha. Simple. Sach.
+      </div>
+
+      <blockquote>"Nahi."</blockquote>
+
+      <div class="chapter-text">
+Kyuki sach mein nahi.
+
+Tumhare bina life chal sakti thi. Lekin <em>waise nahi.</em>
+
+Tumhari aadat ho gayi thi. Tumhari awaaz. Tumhara shoulder moment. Tumhara "pagal". Tumhara "idiot". Tumhara gussa. Tumhari chup. Sab.
+
+Aur phir… us difficult moment mein bhi… tumne mujhe woh soft sa hug diya.
+
+Pata hai woh hug kaisa tha? Jaise koi keh raha ho:
+      </div>
+
+      <blockquote>"Main hurt hoon… confused hoon… lekin feeling abhi bhi hai."</blockquote>
+
+      <div class="chapter-text">
+Us hug mein bohot kuch tha. Jo shayad words mein kabhi nahi aaya.
+
+Mujhe laga tum ro dogi. Sach bolun? Mera bhi dil ro raha tha. Bas bahar nahi.
+
+Kyuki kabhi kabhi pyaar ka sabse painful version woh hota hai…
+
+<em>Jab dono ek dusre se pyaar karte hain. Lekin situation unke against khadi hoti hai.</em>
+
+Aur phir bhi… kahin na kahin dil hope nahi chhodta.
+      </div>
+    </div>
+  </div>
+
+</div><!-- /.timeline -->
+
+<!-- ═══════════ CLOSING ═══════════ -->
+<section class="closing">
+  <div class="stars" id="stars"></div>
+
+  <!-- Closing illustration: Silhouette under stars -->
+  <svg class="closing-illustration" id="closingIllus" width="280" height="160" viewBox="0 0 280 160" fill="none" style="position:relative;z-index:2">
+    <!-- Moon -->
+    <circle cx="220" cy="35" r="22" fill="#e8c97a" opacity="0.2"/>
+    <circle cx="226" cy="30" r="18" fill="#e8c97a" opacity="0.35"/>
+    <!-- Stars -->
+    <circle cx="30" cy="20" r="2" fill="white" opacity="0.5"/>
+    <circle cx="60" cy="10" r="1.5" fill="white" opacity="0.4"/>
+    <circle cx="90" cy="25" r="1" fill="white" opacity="0.5"/>
+    <circle cx="130" cy="8" r="2" fill="white" opacity="0.35"/>
+    <circle cx="170" cy="18" r="1.5" fill="white" opacity="0.4"/>
+    <circle cx="50" cy="45" r="1" fill="white" opacity="0.3"/>
+    <circle cx="250" cy="65" r="1.5" fill="white" opacity="0.35"/>
+    <circle cx="10" cy="60" r="1" fill="white" opacity="0.3"/>
+    <!-- Ground/horizon -->
+    <path d="M0 130 Q140 115 280 130" fill="#3a2820" opacity="0.4"/>
+    <!-- Tree silhouette -->
+    <path d="M45 130 Q43 105 40 85 Q38 72 37 60" stroke="#2c1810" stroke-width="3" fill="none"/>
+    <path d="M40 85 Q28 74 18 78" stroke="#2c1810" stroke-width="2" fill="none"/>
+    <path d="M38 72 Q50 62 58 68" stroke="#2c1810" stroke-width="2" fill="none"/>
+    <ellipse cx="35" cy="52" rx="22" ry="16" fill="#2c1810" opacity="0.5"/>
+    <ellipse cx="20" cy="68" rx="14" ry="10" fill="#2c1810" opacity="0.45"/>
+    <ellipse cx="55" cy="60" rx="16" ry="12" fill="#2c1810" opacity="0.4"/>
+    <!-- Two figure silhouettes -->
+    <!-- Prahlad -->
+    <ellipse cx="155" cy="108" rx="9" ry="14" fill="#2c1810" opacity="0.7"/>
+    <circle cx="155" cy="91" r="10" fill="#2c1810" opacity="0.7"/>
+    <path d="M146 100 L138 120" stroke="#2c1810" stroke-width="3" opacity="0.6" stroke-linecap="round"/>
+    <path d="M164 100 L166 120" stroke="#2c1810" stroke-width="3" opacity="0.6" stroke-linecap="round"/>
+    <!-- Natasha -->
+    <ellipse cx="135" cy="110" rx="8" ry="13" fill="#2c1810" opacity="0.65"/>
+    <circle cx="135" cy="94" r="9" fill="#2c1810" opacity="0.65"/>
+    <!-- Her arm on his shoulder -->
+    <path d="M143 100 Q149 97 146 100" stroke="#2c1810" stroke-width="2.5" fill="none" opacity="0.6"/>
+    <!-- Moon reflection path -->
+    <path d="M200 130 L225 120 L250 130" stroke="#e8c97a" stroke-width="1" fill="none" opacity="0.2"/>
+    <!-- Fireflies / floating lights -->
+    <circle cx="100" cy="95" r="2" fill="#e8c97a" opacity="0.4"/>
+    <circle cx="190" cy="88" r="2" fill="#e8c97a" opacity="0.35"/>
+    <circle cx="75" cy="105" r="1.5" fill="#e8c97a" opacity="0.3"/>
+    <circle cx="210" cy="100" r="1.5" fill="#e8c97a" opacity="0.3"/>
+    <!-- "Main hoon na" text -->
+    <text x="155" y="152" text-anchor="middle" font-family="Kalam,cursive" font-size="11" fill="#e8a59e" opacity="0.7">"Main hoon na…"</text>
+  </svg>
+
+  <h2 id="closingTitle">Natasha Ke Naam</h2>
+
+  <div class="closing-text" id="closingText">
+Hum perfect nahi the.
+Main bhi nahi. Tum bhi nahi.
+
+Kabhi maine overthink kiya.
+Kabhi darr gaya. Kabhi galtiyaan bhi ki.
+
+Aur ek waqt aisa bhi aaya jab hurt aur gussa mil gaye.
+Aur maine tumhara phone tod diya.
+
+Aaj bhi woh moment yaad karke achcha nahi lagta.
+Maine apologise kiya. Repair bhi karwaya.
+
+Lekin guilt… woh andar reh gaya.
+Kyuki mujhe tumhe hurt karna kabhi nahi tha.
+
+Lekin ek baat sach thi. Aur shayad aaj bhi hai.
+
+Jab tumhe zarurat thi… main tha.
+Kabhi guide ki tarah.
+Kabhi pagal ki tarah.
+Kabhi protector ki tarah.
+Kabhi bas ek shoulder ki tarah.
+  </div>
+
+  <div class="closing-final" id="closingFinal">
+    Kuch log sirf pyaar nahi hote…<br>
+    <em style="color:var(--rose-light);">Kuch log ghar ban jaate hain.</em><br><br>
+    Aur Pagli… shayad tum aaj bhi mera ghar ho.<br><br>
+    <span style="font-size:1rem;color:var(--gold-light);font-family:'Kalam',cursive;">"Main hoon na…"</span><br>
+    <span style="font-size:1rem;color:var(--rose-light);font-family:'Kalam',cursive;opacity:0.7">— "Idiot." ♥</span>
+  </div>
+</section>
+
+<script>
+  // ─── Intersection Observer for chapter animations ───
+  const chapters = document.querySelectorAll('.chapter');
+  const closingEls = document.querySelectorAll('#closingIllus, #closingTitle, #closingText, #closingFinal');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.15 });
+
+  chapters.forEach(c => observer.observe(c));
+  closingEls.forEach(el => observer.observe(el));
+
+  // ─── Generate stars ───
+  const starsContainer = document.getElementById('stars');
+  for (let i = 0; i < 80; i++) {
+    const star = document.createElement('div');
+    star.className = 'star';
+    star.style.cssText = `
+      left: ${Math.random() * 100}%;
+      top: ${Math.random() * 100}%;
+      --d: ${2 + Math.random() * 4}s;
+      animation-delay: ${Math.random() * 4}s;
+    `;
+    starsContainer.appendChild(star);
+  }
+
+  // ─── Parallax on hero ───
+  window.addEventListener('scroll', () => {
+    const scrollY = window.scrollY;
+    const heroIllus = document.querySelector('.hero-illustration');
+    if (heroIllus) {
+      heroIllus.style.transform = `translateY(${scrollY * 0.08}px)`;
+    }
+  });
+</script>
+</body>
+</html>
